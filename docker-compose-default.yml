@@ -1,0 +1,20 @@
+services:
+  shellfish-say:
+    image: anssi/fcsc2026-web-shellfish-say:latest
+    environment:
+      - HOOS_CTF_EMAIL=${HOOS_CTF_EMAIL:-}
+      - HOOS_CTF_USERNAME=${HOOS_CTF_USERNAME:-}
+      - LANGUAGE=${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+    ports:
+      - ${PORT}:80
+
+  shellfish-say-bot:
+    image: anssi/fcsc2026-web-shellfish-say-bot:latest
+    depends_on:
+      - shellfish-say
+    environment:
+      - CHALLENGE_HOST=http://shellfish-say/
+    ports:
+      - ${PORT}:4000

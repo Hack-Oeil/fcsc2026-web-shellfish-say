@@ -1,0 +1,33 @@
+services:
+  ssh-653.cyrhades.fr:
+    container_name: ssh-653
+    build:
+      context: ./.docker/ssh
+      args:
+        LANGUAGE: ${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+      ho.ctf.cyrhades.webssh: "1"
+    environment:
+      SSH_HOSTNAME: "ssh-653.cyrhades.fr"
+      SSH_PORT: 22
+      SSH_USERNAME: "cyrhades"
+      SSH_PASSWORD: "secret"
+    restart: unless-stopped
+  shellfish-say.cyrhades.fr:
+    image: anssi/fcsc2026-web-shellfish-say:latest
+    environment:
+      - HOOS_CTF_EMAIL=${HOOS_CTF_EMAIL:-}
+      - HOOS_CTF_USERNAME=${HOOS_CTF_USERNAME:-}
+      - LANGUAGE=${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+    ports:
+      - ${PORT}:80
+  
+  shellfish-say-bot.cyrhades.fr:
+    image: anssi/fcsc2026-web-shellfish-say-bot:latest
+    depends_on:
+      - shellfish-say.cyrhades.fr
+    environment:
+      - CHALLENGE_HOST=http://shellfish-say/
