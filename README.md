@@ -1,4 +1,4 @@
-# FCSC 2025 Shellfish Say
+# FCSC 2026 Shellfish Say
 
 Enfin la nouvelle version de [Shrimp Say](https://hackropole.fr/fr/challenges/web/fcsc2025-web-shrimp-say/) est sortie ! Découvrez `Shellfish Say` !
 
